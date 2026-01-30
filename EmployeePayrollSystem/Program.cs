@@ -15,7 +15,8 @@ namespace EmployeePayrollSystem
                 Console.WriteLine("2. View Employees");
                 Console.WriteLine("3. Remove Employee");
                 Console.WriteLine("4. Update Employee");
-                Console.WriteLine("5. Exit");
+                Console.WriteLine("5. Sort By Department");
+                Console.WriteLine("6. Exit");
                 Console.Write("Choice: ");
 
                 int choice = Convert.ToInt32(Console.ReadLine());
@@ -43,7 +44,10 @@ namespace EmployeePayrollSystem
                     int upid = Convert.ToInt32(Console.ReadLine());
                     service.UpdateEmployee(upid);
                 }
-                else break;
+
+                else if (choice == 5) service.SortByDepartment();
+                        
+               
             }
         }
     }

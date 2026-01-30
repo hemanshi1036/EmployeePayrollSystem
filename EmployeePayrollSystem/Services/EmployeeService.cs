@@ -10,7 +10,7 @@ namespace EmployeePayrollSystem.Services
     class EmployeeService
     {
         List<Employee> employees = new List<Employee>();
-        
+
 
         public void AddEmployee()
         {
@@ -29,11 +29,14 @@ namespace EmployeePayrollSystem.Services
                 Console.Write("Name: ");
                 emp.name = Console.ReadLine();
 
+                Console.Write("Department: ");
+                emp.department = Console.ReadLine();
+
                 Console.Write("Monthly Salary: ");
                 emp.MonthlySalary = Convert.ToDouble(Console.ReadLine());
 
                 Console.Write("Bounce: ");
-                emp.Bounce = Convert.ToDouble(Console.ReadLine());  
+                emp.Bounce = Convert.ToDouble(Console.ReadLine());
 
                 employees.Add(emp);
             }
@@ -46,6 +49,9 @@ namespace EmployeePayrollSystem.Services
 
                 Console.Write("Name: ");
                 emp.name = Console.ReadLine();
+
+                Console.Write("Department: ");
+                emp.department = Console.ReadLine();
 
                 Console.Write("Hourly Rate: ");
                 emp.HourlyRate = Convert.ToDouble(Console.ReadLine());
@@ -70,9 +76,9 @@ namespace EmployeePayrollSystem.Services
 
         public bool RemoveEmployee(int id)
         {
-           var emp = employees.FirstOrDefault(x => x.id == id);
+            var emp = employees.FirstOrDefault(x => x.id == id);
 
-            if(emp != null)
+            if (emp != null)
             {
                 employees.Remove(emp);
                 return true;
@@ -81,7 +87,7 @@ namespace EmployeePayrollSystem.Services
             {
                 return false;
             }
-            
+
         }
         public void UpdateEmployee(int id)
         {
@@ -96,7 +102,7 @@ namespace EmployeePayrollSystem.Services
                 Console.Write("Enter New Name: ");
                 upe.name = Console.ReadLine();
 
-                if(upe is FullTimeEmployee ft)
+                if (upe is FullTimeEmployee ft)
                 {
                     Console.Write("Enter Monthly Salary: ");
                     ft.MonthlySalary = Convert.ToDouble(Console.ReadLine());
@@ -117,5 +123,16 @@ namespace EmployeePayrollSystem.Services
 
             }
         }
+        public void SortByDepartment()
+        {
+            var sortedList = employees.OrderBy(e => e.department).ToList();
+            foreach (Employee emp in sortedList)
+            {
+                Console.WriteLine(
+                    $"Id: {emp.id}, Name: {emp.name}, Department: {emp.department}, Salary(Year): {emp.CalculateSalary()}"
+                );
+            }
+        }
+    
     }
 }

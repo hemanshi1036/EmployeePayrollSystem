@@ -12,6 +12,8 @@ namespace EmployeePayrollSystem.Model
         public int id {  get; set; }
         public String name { get; set; }   
 
+        public String department { get; set; }
+
         public virtual double CalculateSalary()
         {
             return 0;
